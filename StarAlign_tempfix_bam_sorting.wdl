@@ -48,7 +48,7 @@ task StarAlignBamSingleEnd {
       --outSAMunmapped Within \
       --readFilesType SAM SE \
       --readFilesCommand samtools view -h \
-      --outBAMsortingBinsN 200 \
+      --outBAMsortingBinsN 300 \
       --runRNGseed 777
   }
 
@@ -115,7 +115,7 @@ task StarAlignFastqPairedEnd {
     --outReadsUnmapped Fastx \
     --runRNGseed 777 \
     --limitBAMsortRAM 10000000000 \
-    --outBAMsortingBinsN 200 \
+    --outBAMsortingBinsN 300 \
     --quantMode GeneCounts
   }
   runtime {
@@ -191,7 +191,7 @@ task StarAlignFastqMultisample {
           --runRNGseed 777 \
           --limitBAMsortRAM 10000000000 \
           --quantMode GeneCounts \
-          --outBAMsortingBinsN 200 \
+          --outBAMsortingBinsN 300 \
           --genomeLoad LoadAndKeep
 
         mv "Aligned.sortedByCoord.out.bam"   "${output_prefix[$i]}_Aligned.bam"
@@ -331,7 +331,7 @@ task STARsoloFastq {
         --soloCellReadStats Standard \
         ~{"--soloMultiMappers " + soloMultiMappers} \
         --soloUMIfiltering MultiGeneUMI_CR \
-        --outBAMsortingBinsN 200 \
+        --outBAMsortingBinsN 300 \
         --soloCellFilter EmptyDrops_CR
       
     echo "UMI LEN " $UMILen
@@ -702,7 +702,7 @@ task STARsoloFastqSlideSeq {
       --outSAMtype BAM SortedByCoordinate \
       --clip3pAdapterSeq AAAAAA \
       --clip3pAdapterMMp 0.1 \
-      --outBAMsortingBinsN 200 \
+      --outBAMsortingBinsN 300 \
       --outSAMattributes UB UR UY CR CB CY NH GX GN sF
 
     touch barcodes_exon.tsv
